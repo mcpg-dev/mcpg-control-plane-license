@@ -125,6 +125,11 @@ pub struct LicenseClaims {
     #[serde(default)]
     pub issued_to: Option<String>,
 
+    /// Whether the federation records [`Self::issued_to`] as an owner of the
+    /// org. `None` without a user, and from an issuer that does not say.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub issued_to_owner: Option<bool>,
+
     /// The licence is for non-production use only (development, testing,
     /// evaluation, staging). Every licence a staging issuer key signs carries
     /// it; a deployment running under it shows the marker in its logs, status
@@ -558,6 +563,7 @@ impl LicenseClaims {
             support_tier: default_support_tier(),
             license_class: default_license_class(),
             issued_to: None,
+            issued_to_owner: None,
             non_production: false,
         }
     }
@@ -1599,6 +1605,7 @@ mod tests {
             support_tier: "none".into(),
             license_class: "subscription".into(),
             issued_to: None,
+            issued_to_owner: None,
             non_production: false,
         }
     }
